@@ -3,7 +3,8 @@
    - Movil, QR de delante (/pablo/):       camara directa, con la figura sobre la tarjeta.
    - Movil, QR de detras (/pablo/?ver):    visor 3D con el boton "Ver en tu espacio". */
 (() => {
-  const V = 'v=4', AR_ESCALA = 1.6; // tamano extra en "Ver en tu espacio": el visor coloca la figura a 1 m y sin esto se ve pequena
+  const V = 'v=5', AR_ESCALA = 1.6; // tamano extra en "Ver en tu espacio": el visor coloca la figura a 1 m y sin esto se ve pequena
+  const MODELO = 'modelo.glb?c=' + Math.floor(Date.now() / 3e5); // cambia cada 5 minutos: el navegador nunca ensena una figura antigua
   const base = document.currentScript.src.replace(/[^/]*$/, '');
   const carpeta = decodeURIComponent(location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop() || '');
   const nombre = (window.PERSONAS || {})[carpeta] || carpeta;
@@ -19,7 +20,7 @@
   function abrirVisor(mensaje) {
     document.body.replaceChildren(); document.body.className = 'visor';
     cargar('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js', true);
-    const visor = crear(`<model-viewer src="modelo.glb" ar ar-modes="webxr scene-viewer" camera-controls auto-rotate auto-rotate-delay="0"
+    const visor = crear(`<model-viewer src="${MODELO}" ar ar-modes="webxr scene-viewer" camera-controls auto-rotate auto-rotate-delay="0"
       interaction-prompt="none" shadow-intensity="1" scale="${AR_ESCALA} ${AR_ESCALA} ${AR_ESCALA}" camera-orbit="0deg 82deg 105%"><span slot="ar-button"></span></model-viewer>`);
     visor.setAttribute('alt', 'Figura 3D de ' + nombre);
     const pie = crear('<div class="pie"><div class="aviso"></div></div>'), aviso = pie.firstChild;
@@ -59,7 +60,7 @@
   const directo = ((android || ios) && !parametros.has('ver')) || parametros.has('camara');
   if (!directo) return abrirVisor();
   import(base + 'camara.js?' + V)
-    .then((m) => m.abrirCamara({ modelo: 'modelo.glb', nombre, pagina }))
+    .then((m) => m.abrirCamara({ modelo: MODELO, nombre, pagina }))
     .catch((e) => {
       console.warn(e);
       abrirVisor(e && e.name === 'NotAllowedError' ? 'Para verlo sobre la mesa, permite el uso de la cámara y vuelve a escanear el código.' : 'No se ha podido usar la cámara. Aquí tienes la figura en 3D.');
