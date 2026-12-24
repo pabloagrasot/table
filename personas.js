@@ -2,5 +2,6 @@
 // Para anadir a alguien: copia la carpeta "pablo", cambiale el nombre, sustituye modelo.glb y modelo.usdz, y anade aqui su linea.
 window.PERSONAS = {
   pablo: 'Pablo',
+  chema: 'Chema',
   // paloma: 'Paloma',
 };
