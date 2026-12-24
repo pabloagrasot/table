@@ -1,0 +1,27 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; color: #fff; background: #0b0d12; }
+[hidden] { display: none !important; }
+
+/* Visor (ordenador y QR de detras) */
+.visor { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; background: radial-gradient(circle at 50% 40%, #2a3142, #0b0d12 75%); -webkit-user-select: none; user-select: none; }
+.visor model-viewer { flex: 1; min-height: 0; width: 100%; --progress-bar-color: #0069FF; }
+.pie { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 20px max(24px, env(safe-area-inset-bottom)); }
+.boton, .ios img { width: 280px; height: 56px; display: block; }
+.boton { border: 0; border-radius: 12px; background: #0069FF; color: #fff; font: 700 18px system-ui, sans-serif; }
+.aviso { max-width: 340px; text-align: center; font-size: 15px; line-height: 1.4; }
+.qr { position: fixed; right: 24px; bottom: 24px; width: 190px; padding: 16px; border-radius: 12px; background: #fff; color: #000; text-align: center; font-size: 14px; }
+.qr svg { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.qr a { display: block; margin-top: 8px; color: #0069FF; }
+
+/* Camara (QR de delante) */
+.camara { position: fixed; inset: 0; overflow: hidden; background: #0b0d12; touch-action: none; -webkit-user-select: none; user-select: none; }
+.camara canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camara .fondo { object-fit: cover; }
+.camara video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.camara .pista { position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100% - 40px); padding: 12px 18px; border-radius: 10px; background: rgba(11, 13, 18, .82); font-size: 16px; line-height: 1.35; text-align: center; transition: opacity .4s; }
+
+/* Lista de invitados */
+.lista { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; }
+.lista h1 { margin: 0; font-size: 28px; }
+.lista nav { display: grid; gap: 12px; width: min(320px, 100%); }
+.lista nav a { padding: 16px; border-radius: 12px; background: #0069FF; color: #fff; font-size: 18px; font-weight: 700; text-align: center; text-decoration: none; }
