@@ -4,4 +4,5 @@ window.PERSONAS = {
   pablo: 'Pablo',
   chema: 'Chema',
   paloma: 'Paloma',
+  fede: "Fede",
 };
